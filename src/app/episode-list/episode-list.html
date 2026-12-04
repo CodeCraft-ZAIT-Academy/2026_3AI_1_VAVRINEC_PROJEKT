@@ -1,0 +1,27 @@
+<h4>Epizódy</h4>
+
+<div class="episode-container">
+  @for (episode of episodes(); track episode.id) {
+    <div>
+      <p>{{ episode.title }}</p>
+
+      <button (click)="toggleWatched(episode)">
+        {{ episode.watched ? 'Pozreté' : 'Nepozreté' }}
+      </button>
+
+      @if (episode.watched) {
+        <select
+          #ratingSelect
+          [value]="episode.rating"
+          (change)="rateEpisode(episode, +ratingSelect.value)"
+        >
+          <option value="0">Ohodnotiť</option>
+
+          @for (rating of ratings; track rating) {
+            <option [value]="rating">{{ rating }}/10</option>
+          }
+        </select>
+      }
+    </div>
+  }
+</div>

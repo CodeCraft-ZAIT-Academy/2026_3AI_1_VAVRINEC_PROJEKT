@@ -1,0 +1,20 @@
+<div class="anime-card">
+  <h3>{{ anime().title }}</h3>
+  <p>{{ anime().description }}</p>
+
+  <p>Počet epizód: {{ anime().totalEpisodes }}</p>
+
+  <p>
+    Pozreté: {{ watchedEpisodes() }}/{{ anime().totalEpisodes }}
+  </p>
+
+  <progress
+    [value]="watchedEpisodes()"
+    [max]="anime().totalEpisodes">
+  </progress>
+
+  <p>{{ progress().toFixed(1) }} %</p>
+
+  <app-episode-list [episodes]="anime().episodes">
+  </app-episode-list>
+</div>
