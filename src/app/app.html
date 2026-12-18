@@ -1,4 +1,15 @@
-<h1>AniTracker</h1>
-<p>Vitaj vo svojom osobnom Anime Trackeri!</p>
+<nav>
+  <h1>AniTracker</h1>
 
-<app-anime-list></app-anime-list>
+  <a routerLink="/dashboard" routerLinkActive="active">
+    Dashboard
+  </a>
+
+  <a routerLink="/anime" routerLinkActive="active">
+    Anime
+  </a>
+</nav>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

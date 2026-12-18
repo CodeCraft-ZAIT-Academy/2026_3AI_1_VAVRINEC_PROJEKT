@@ -1,6 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, input, inject, computed } from '@angular/core';
 import { Anime } from '../models/anime';
 import { EpisodeList } from '../episode-list/episode-list';
+import { AnimeService } from '../services/anime.service';
+import { Episode } from '../models/episode';
 
 @Component({
   selector: 'app-anime-card',
@@ -11,11 +13,18 @@ import { EpisodeList } from '../episode-list/episode-list';
 export class AnimeCard {
   anime = input.required<Anime>();
 
-  watchedEpisodes(): number {
-    return this.anime().episodes.filter((episode) => episode.watched).length;
-  }
+  watchedEpisodes = computed(() =>
+  this.anime().episodes.filter(e => e.watched).length
+);
 
-  progress(): number {
-    return (this.watchedEpisodes() / this.anime().totalEpisodes) * 100;
+progress = computed(() =>
+  this.anime().totalEpisodes > 0
+    ? (this.watchedEpisodes() / this.anime().totalEpisodes) * 100
+    : 0
+);
+  animeService = inject(AnimeService);
+
+  updateEpisode(episode: Episode): void {
+    this.animeService.updateEpisode(this.anime().id, episode);
   }
 }

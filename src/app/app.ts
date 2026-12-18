@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { AnimeList } from './anime-list/anime-list';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [AnimeList],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

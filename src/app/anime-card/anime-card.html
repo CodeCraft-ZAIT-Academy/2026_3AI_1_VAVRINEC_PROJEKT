@@ -15,6 +15,8 @@
 
   <p>{{ progress().toFixed(1) }} %</p>
 
-  <app-episode-list [episodes]="anime().episodes">
+  <app-episode-list
+  [episodes]="anime().episodes"
+  (episodeChanged)="updateEpisode($event)">
   </app-episode-list>
 </div>
